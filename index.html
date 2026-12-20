@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dirty Dishes - Dave Hawkins</title>
+    <meta name="description" content="Dirty Dishes by Dave Hawkins. Listen and download the song free.">
+    <meta name="keywords" content="Dirty Dishes, Dave Hawkins, Christmas song, indie music, singer-songwriter, December, Christmas tree">
+    <meta name="author" content="Dave Hawkins">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dirtydishes.iamdavehawkins.com/">
+    <meta property="og:title" content="Dirty Dishes - Dave Hawkins">
+    <meta property="og:description" content="What if we left the tree up until March?">
+    <meta property="og:image" content="https://dirtydishes.iamdavehawkins.com/Dirty%20Dishes%20-%20Album%20Cover.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://dirtydishes.iamdavehawkins.com/">
+    <meta property="twitter:title" content="Dirty Dishes - Dave Hawkins">
+    <meta property="twitter:description" content="What if we left the tree up until March?">
+    <meta property="twitter:image" content="https://dirtydishes.iamdavehawkins.com/Dirty%20Dishes%20-%20Album%20Cover.jpg">
+
+    <link rel="canonical" href="https://dirtydishes.iamdavehawkins.com/">
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="99efd3af-3c2e-490e-adc0-aa7a12c5f68a"></script>
+
+    <link rel="icon" href="favicon.png" type="image/png">
+    <style>
+        body { margin: 0; }
+        audio { width: 100%; max-width: 420px; }
+        input[type=email] { max-width: 60vw; }
+        /* tree lights: the little colored bulbs from the cover */
+        .bulb { display: inline-block; animation: twinkle 3.2s infinite ease-in-out; }
+        .bulb:nth-child(2) { animation-delay: .8s; } .bulb:nth-child(3) { animation-delay: 1.9s; }
+        .bulb:nth-child(4) { animation-delay: 1.2s; } .bulb:nth-child(5) { animation-delay: 2.5s; }
+        @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+        /* falling needles live on this canvas, under the content, never in the way of taps */
+        #needles { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+        #needleNote { display: none; }
+        @media (prefers-reduced-motion: reduce) { .bulb { animation: none; } #needles { display: none; } }
+    </style>
+</head>
+<body bgcolor="#14110d" text="#d8cfbd" link="#e0b860" vlink="#c79a7a" alink="#ffffff">
+
+<canvas id="needles" aria-hidden="true"></canvas>
+
+<center>
+
+<table width="100%" cellpadding="10" cellspacing="0" border="0">
+<tr><td bgcolor="#1d1913">
+
+<!-- HEADER -->
+<center>
+<font size="1"><span class="bulb" style="color:#d9534f">&#9679;</span> <span class="bulb" style="color:#5b7fd6">&#9679;</span> <span class="bulb" style="color:#e0b860">&#9679;</span> <span class="bulb" style="color:#9a6bd1">&#9679;</span> <span class="bulb" style="color:#5fae6a">&#9679;</span></font>
+<br>
+<table cellpadding="5" cellspacing="0" border="1" bordercolor="#3d4a30">
+<tr><td bgcolor="#202a1b" align="center">
+<font size="1" color="#8f9a7d">a song for</font>
+<font size="2" color="#c9d4a8"><b>DECEMBER</b></font>
+</td></tr>
+</table>
+</center>
+
+<hr size="1" color="#3a3226" noshade>
+
+<!-- TITLE -->
+<center>
+<img src="Dirty Dishes - Album Cover.jpg" alt="Dirty Dishes cover art: a Christmas tree lit up in a dark living room" width="160" border="1">
+<br><br>
+<font size="5" color="#f0e6cf"><b>DIRTY DISHES</b></font>
+<br>
+<font size="2" color="#9a8f78">Dave Hawkins &bull; Denver, CO</font>
+<br><br>
+<marquee behavior="scroll" direction="left" scrollamount="1" width="100%">
+<font size="1" color="#7d735f"><i>&#127876; what if we left the tree up until march &bull; it looks so goddamn pretty in the dark &#127876;</i></font>
+</marquee>
+</center>
+
+<hr size="2" width="60%" color="#3a3226" noshade>
+
+<!-- PLAYER -->
+<fieldset>
+<legend><font size="2" color="#c9d4a8"><b>&#9658; LISTEN + DOWNLOAD</b></font></legend>
+<br>
+<center>
+<table cellpadding="5" cellspacing="2" border="0">
+<tr>
+<td bgcolor="#2c3a24">
+<button onclick="toggleAudio()" id="playBtn"><font size="3" color="#14110d"><b>&#9658; PLAY</b></font></button>
+</td>
+<td bgcolor="#3a2f20">
+<a href="Dirty Dishes - Master.wav" download><font size="2" color="#e0b860"><b>&#11015; DOWNLOAD WAV</b></font></a>
+</td>
+</tr>
+</table>
+<br>
+<audio id="audio" controls preload="metadata">
+    <source src="Dirty Dishes - Master.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+</audio>
+</center>
+<br>
+</fieldset>
+
+<!-- NOW PLAYING -->
+<div id="nowPlaying" hidden>
+<br>
+<table width="100%" cellpadding="8" cellspacing="0" border="1" bordercolor="#3d4a30" bgcolor="#202a1b">
+<tr><td>
+<font size="2" color="#c9d4a8">
+<b>&#9835; NOW PLAYING:</b> Dirty Dishes
+&nbsp;|&nbsp;
+<tt><span id="currentTime">0:00</span> / <span id="totalTime">3:05</span></tt>
+</font>
+<br><br>
+<blockquote>
+<font size="3" color="#f0e6cf"><i><span id="lyricsDisplay">[ lyrics coming... ]</span></i></font>
+</blockquote>
+</td></tr>
+</table>
+</div>
+
+<br>
+
+<!-- SUPPORT -->
+<table width="100%" cellpadding="8" cellspacing="0" border="1" bordercolor="#3d4a30" bgcolor="#22301d">
+<tr><td>
+<font size="2" color="#a8c48f"><b>&#9733; SUPPORT DIRECTLY</b></font>
+<hr size="1" color="#3d4a30">
+<font size="3"><a href="https://iamdavehawkins.bandcamp.com/track/dirty-dishes" target="_blank" rel="noopener" data-umami-event="listen-out" data-umami-event-song="Dirty Dishes" data-umami-event-platform="bandcamp">&#9834; Bandcamp</a></font>
+<font size="1" color="#9a8f78"> (pay what you want)</font>
+</td></tr>
+</table>
+
+<br>
+
+<table width="100%" cellpadding="8" cellspacing="0" border="1" bordercolor="#3a3226" bgcolor="#1f1a14">
+<tr><td>
+<font size="2" color="#9a8f78"><b>&#128176; STREAM FROM A BILLIONAIRE</b></font>
+<hr size="1" color="#3a3226">
+<font size="2" color="#7d735f">
+&#8226; Spotify <i>(coming soon)</i><br>
+&#8226; Apple Music <i>(coming soon)</i><br>
+&#8226; YouTube Music <i>(coming soon)</i>
+</font>
+</td></tr>
+</table>
+
+<br>
+
+<!-- LYRICS -->
+<fieldset>
+<legend><font size="2" color="#c9d4a8"><b>&#128214; LYRICS</b></font></legend>
+<blockquote>
+
+<table width="100%" cellpadding="8" cellspacing="0" border="0">
+<tr><td bgcolor="#221d16">
+<font size="2" color="#cfc5b0">
+What if we didn't buy a Christmas tree this year<br>
+And didn't light our house or buy the presents<br>
+And if we just decided that everything that's happened since<br>
+Was for a different reason
+</font>
+</td></tr>
+</table>
+
+<br>
+
+<table width="100%" cellpadding="12" cellspacing="0" border="1" bordercolor="#5a4a30" bgcolor="#2a2418">
+<tr><td align="center">
+<font size="3" color="#f0dca8"><i>
+And there's always dirty dishes by the sink<br>
+When I walk by I feel like I'm on the brink<br>
+Of falling off the edge like the dinner someone left behind<br>
+Soaking wet and broken pieces
+</i></font>
+</td></tr>
+</table>
+
+<br>
+
+<table width="100%" cellpadding="8" cellspacing="0" border="0">
+<tr><td bgcolor="#221d16">
+<font size="2" color="#cfc5b0">
+What if it never ever snows on us again<br>
+And memory's where the snowmen make their last stand<br>
+And everything stays brown and barren hotter than we both remember<br>
+It's not all my fault, is it
+</font>
+</td></tr>
+</table>
+
+<br>
+
+<table width="100%" cellpadding="12" cellspacing="0" border="1" bordercolor="#5a4a30" bgcolor="#2a2418">
+<tr><td align="center">
+<font size="3" color="#f0dca8"><i>
+And there's always dirty dishes by the sink<br>
+And I walk by and feel like I'm on the brink<br>
+Of falling off the edge like the dinner someone left behind<br>
+Soaking wet and broken pieces
+</i></font>
+</td></tr>
+</table>
+
+<br>
+
+<table width="100%" cellpadding="8" cellspacing="0" border="0">
+<tr><td bgcolor="#221d16">
+<font size="2" color="#cfc5b0">
+What if we left the tree up until March<br>
+It looks so goddamn pretty in the dark<br>
+And if they ever asked us when we're gonna take it down babe<br>
+We'll keep it up year round babe<br>
+We'll watch the last needle hit the ground
+</font>
+</td></tr>
+</table>
+
+<br>
+
+<table width="100%" cellpadding="12" cellspacing="0" border="1" bordercolor="#5a4a30" bgcolor="#2a2418">
+<tr><td align="center">
+<font size="3" color="#f0dca8"><i>
+And there's always dirty dishes by the sink<br>
+And I walk by and feel like I'm on the brink<br>
+Of falling off the edge like the dinner someone left<br>
+Soaking wet and broken pieces<br>
+Every time I see it<br>
+Soaking wet and broken pieces
+</i></font>
+</td></tr>
+</table>
+
+</blockquote>
+</fieldset>
+
+<br>
+
+<!-- NEWSLETTER -->
+<table width="100%" cellpadding="10" cellspacing="0" border="2" bordercolor="#3d4a30" bgcolor="#202a1b">
+<tr><td>
+<font size="2" color="#c9d4a8"><b>&#9993; EMAIL LIST</b></font>
+<hr size="1" color="#3d4a30">
+<form action="https://buttondown.com/api/emails/embed-subscribe/iamdavehawkins" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/iamdavehawkins', 'popupwindow')">
+    <label for="email"><font size="2" color="#9a8f78">Email:</font></label>
+    <input type="email" name="email" id="email" placeholder="your@email.com" size="25" required>
+    <input type="submit" value="&#10003; Subscribe">
+    <input type="hidden" value="1" name="embed">
+</form>
+<font size="1" color="#7d735f"><i>new songs, shows, and occasional field notes</i></font>
+</td></tr>
+</table>
+
+<hr size="2" color="#3a3226" noshade>
+
+<!-- FOOTER -->
+<center>
+<font size="1"><span class="bulb" style="color:#d9534f">&#9679;</span>&nbsp;&nbsp;.&nbsp;&nbsp;<span class="bulb" style="color:#5b7fd6">&#9679;</span>&nbsp;&nbsp;&nbsp;.&nbsp;&nbsp;&nbsp;&nbsp;<span class="bulb" style="color:#e0b860">&#9679;</span>&nbsp;&nbsp;.&nbsp;&nbsp;<span class="bulb" style="color:#9a6bd1">&#9679;</span></font>
+<br><br>
+<font size="1"><a href="https://iamdavehawkins.com">&larr; back to all music</a></font>
+<br><br>
+<font size="1" color="#7d735f">&copy; 2026 Dave Hawkins</font>
+</center>
+
+<br>
+
+<marquee behavior="alternate" scrollamount="1" width="100%">
+<font size="1" color="#5a5040">&#127876; &#127876; &#127876; dirty dishes &#127876; &#127876; &#127876;</font>
+</marquee>
+
+<br><br><br>
+
+</td></tr>
+</table>
+
+</center>
+
+<script>
+const audio = document.getElementById('audio');
+const nowPlaying = document.getElementById('nowPlaying');
+const lyricsDisplay = document.getElementById('lyricsDisplay');
+const currentTimeEl = document.getElementById('currentTime');
+const totalTimeEl = document.getElementById('totalTime');
+let currentLyricIndex = -1;
+
+// line starts from the master (word-timed, then checked against lyrics.txt)
+const lyricsData = [
+    { time: 0, text: "..." },
+    { time: 13.5, text: "What if we didn't buy a Christmas tree this year" },
+    { time: 19.6, text: "And didn't light our house or buy the presents" },
+    { time: 24.4, text: "And if we just decided that everything that's happened since" },
+    { time: 31.7, text: "Was for a different reason" },
+    { time: 36.2, text: "And there's always dirty dishes by the sink" },
+    { time: 42.9, text: "When I walk by I feel like I'm on the brink" },
+    { time: 47.9, text: "Of falling off the edge like the dinner someone left behind" },
+    { time: 54.8, text: "Soaking wet and broken pieces" },
+    { time: 61, text: "..." },
+    { time: 71.6, text: "What if it never ever snows on us again" },
+    { time: 77.2, text: "And memory's where the snowmen make their last stand" },
+    { time: 82.8, text: "And everything stays brown and barren hotter than we both remember" },
+    { time: 90.2, text: "It's not all my fault, is it" },
+    { time: 94.7, text: "And there's always dirty dishes by the sink" },
+    { time: 101.4, text: "And I walk by and feel like I'm on the brink" },
+    { time: 106.4, text: "Of falling off the edge like the dinner someone left behind" },
+    { time: 112.9, text: "Soaking wet and broken pieces" },
+    { time: 118, text: "What if we left the tree up until March" },
+    { time: 123.5, text: "It looks so goddamn pretty in the dark" },
+    { time: 128.6, text: "And if they ever asked us when we're gonna take it down babe" },
+    { time: 134.8, text: "We'll keep it up year round babe" },
+    { time: 138.6, text: "We'll watch the last needle hit the ground" },
+    { time: 142.2, text: "And there's always dirty dishes by the sink" },
+    { time: 149.4, text: "And I walk by and feel like I'm on the brink" },
+    { time: 154.7, text: "Of falling off the edge like the dinner someone left" },
+    { time: 160.9, text: "Soaking wet and broken pieces" },
+    { time: 164.7, text: "Every time I see it" },
+    { time: 170.9, text: "Soaking wet and broken pieces" },
+    { time: 177, text: "..." }
+];
+
+function formatTime(seconds) {
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return mins + ':' + secs.toString().padStart(2, '0');
+}
+
+function getCurrentLyricIndex(time) {
+    for (let i = lyricsData.length - 1; i >= 0; i--) {
+        if (time >= lyricsData[i].time) return i;
+    }
+    return -1;
+}
+
+function updateLyrics(time) {
+    const newIndex = getCurrentLyricIndex(time);
+    if (time < lyricsData[1].time) {
+        lyricsDisplay.textContent = '[ lyrics in ' + Math.ceil(lyricsData[1].time - time) + 's... ]';
+        currentLyricIndex = -1;
+    } else if (newIndex !== currentLyricIndex) {
+        currentLyricIndex = newIndex;
+        lyricsDisplay.textContent = lyricsData[currentLyricIndex].text;
+    }
+}
+
+function toggleAudio() {
+    if (audio.paused) { audio.play(); nowPlaying.hidden = false; }
+    else { audio.pause(); }
+}
+
+audio.addEventListener('play', () => { nowPlaying.hidden = false; });
+audio.addEventListener('timeupdate', () => {
+    currentTimeEl.textContent = formatTime(audio.currentTime);
+    if (audio.duration) totalTimeEl.textContent = formatTime(audio.duration);
+    updateLyrics(audio.currentTime);
+});
+audio.addEventListener('ended', () => {
+    nowPlaying.hidden = true;
+    currentLyricIndex = -1;
+    lyricsDisplay.textContent = '';
+});
+
+/* ------------------------------------------------------------
+   THE TREE IS STILL UP
+   While the song plays, pine needles drop down the page and
+   pile up along the bottom, like the carpet under a tree you
+   never took down. On "we'll watch the last needle hit the
+   ground" the dropping stops and one last needle falls, slow.
+   ------------------------------------------------------------ */
+(function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cv = document.getElementById('needles'), cx = cv.getContext('2d');
+    const LAST = 138.6, GREENS = ['#2f4a2a', '#3c5a33', '#4d6b3a', '#5f7a45', '#6b6a3a', '#7a6a40'];
+    let W, H, dpr, falling = [], pile = [], spawnAcc = 0, lastDone = false, lastNeedle = null, prev = 0, running = false;
+
+    function size() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = innerWidth; H = innerHeight;
+        cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    size(); addEventListener('resize', size);
+
+    function needle(big) {
+        return {
+            x: Math.random() * W, y: -20, len: big ? 26 : 9 + Math.random() * 8,
+            a: Math.random() * Math.PI, spin: (Math.random() - .5) * (big ? .6 : 2.4),
+            vy: big ? 22 : 38 + Math.random() * 40, sway: Math.random() * 6.28, sw: big ? 30 : 12 + Math.random() * 20,
+            c: big ? '#8a6a3a' : GREENS[(Math.random() * GREENS.length) | 0], big
+        };
+    }
+
+    function pileHeight(x) {
+        let h = 0;
+        for (const p of pile) if (Math.abs(p.x - x) < 10) h += .9;
+        return Math.min(h, 34);
+    }
+
+    function draw(n) {
+        const dx = Math.cos(n.a) * n.len / 2, dy = Math.sin(n.a) * n.len / 2;
+        cx.strokeStyle = n.c; cx.lineWidth = n.big ? 2.2 : 1.4; cx.lineCap = 'round';
+        cx.beginPath(); cx.moveTo(n.x - dx, n.y - dy); cx.lineTo(n.x + dx, n.y + dy); cx.stroke();
+    }
+
+    function frame(now) {
+        const dt = Math.min((now - prev) / 1000 || 0, .05); prev = now;
+        const t = audio.currentTime;
+        if (!audio.paused) {
+            if (t < LAST - .5) {
+                // a few needles at first, more as the song goes on
+                spawnAcc += dt * (0.3 + t / 90);
+                while (spawnAcc > 1) { falling.push(needle(false)); spawnAcc--; }
+            } else if (!lastDone && !lastNeedle) {
+                lastNeedle = needle(true); lastNeedle.x = W / 2; falling.push(lastNeedle);
+            }
+        }
+        cx.clearRect(0, 0, W, H);
+        for (let i = falling.length - 1; i >= 0; i--) {
+            const n = falling[i];
+            if (!audio.paused || n.big) {
+                n.sway += dt * 1.6; n.y += n.vy * dt; n.x += Math.cos(n.sway) * n.sw * dt; n.a += n.spin * dt;
+            }
+            const floor = H - 4 - pileHeight(n.x);
+            if (n.y >= floor) {
+                n.y = floor; n.a = (Math.random() - .5) * .5 + (Math.random() < .5 ? 0 : Math.PI);
+                pile.push(n); falling.splice(i, 1);
+                if (n.big) { lastDone = true; lastNeedle = null; }
+                if (pile.length > 600) pile.shift();
+            } else draw(n);
+        }
+        for (const p of pile) draw(p);
+        // scrubbing back before that line lets it happen again
+        if (t < LAST - 1 && lastDone) lastDone = false;
+        if (!audio.paused || falling.some(n => n.big)) requestAnimationFrame(frame);
+        else running = false;
+    }
+
+    function go() { if (!running) { running = true; prev = performance.now(); requestAnimationFrame(frame); } }
+    audio.addEventListener('play', go);
+    audio.addEventListener('pause', go);
+    addEventListener('resize', () => { pile = pile.filter(p => p.x < innerWidth); go(); });
+})();
+</script>
+
+</body>
+</html>
