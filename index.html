@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dirty Dishes - Dave Hawkins</title>
-    <meta name="description" content="Dirty Dishes, a Christmas song by Dave Hawkins, a singer-songwriter in Denver, CO. Listen free, download the WAV, and read the lyrics.">
+    <meta name="description" content="Dirty Dishes, a Christmas song by Dave Hawkins, a singer-songwriter in Denver, CO. Stream it on Spotify, Apple Music, YouTube Music or Bandcamp, download the WAV free, and read the lyrics.">
     <meta name="author" content="Dave Hawkins">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#14110d">
@@ -72,270 +72,221 @@
     <script defer src="https://cloud.umami.is/script.js" data-website-id="99efd3af-3c2e-490e-adc0-aa7a12c5f68a"></script>
 
     <link rel="icon" href="favicon.png" type="image/png">
+    <!-- Meta Pixel (Dave Hawkins music) -->
+    <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '853422600146025');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=853422600146025&ev=PageView&noscript=1"></noscript>
     <style>
-        body { margin: 0; }
-        audio { width: 100%; max-width: 420px; }
-        input[type=email] { max-width: 60vw; }
-        /* tree lights: the little colored bulbs from the cover */
+        :root { --ink:#d8cfbd; --hi:#f0e6cf; --paper:#14110d; --card:#1d1913; --rule:#3a3226; --link:#e0b860; --muted:#9a8f78; --green:#a8c48f; --greenbg:#202a1b; --greenline:#3d4a30; --amber:#f0dca8; --gold:#5a4a30; }
+        * { box-sizing: border-box; }
+        body { font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.45; max-width: 620px; margin: 0 auto; padding: 12px 12px 90px; background: var(--paper); color: var(--ink); }
+        a { color: var(--link); } a:visited { color: #c79a7a; }
+        a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+        h3 { font-size: 13px; margin: 22px 0 8px; background: var(--card); padding: 4px 7px; border: 1px solid var(--rule); color: var(--green); }
+        .small { font-size: 12px; color: var(--muted); }
+        .crumb { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+        .bulbs { font-size: 13px; letter-spacing: 6px; margin-bottom: 8px; }
         .bulb { display: inline-block; animation: twinkle 3.2s infinite ease-in-out; }
         .bulb:nth-child(2) { animation-delay: .8s; } .bulb:nth-child(3) { animation-delay: 1.9s; }
         .bulb:nth-child(4) { animation-delay: 1.2s; } .bulb:nth-child(5) { animation-delay: 2.5s; }
         @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
-        /* falling needles live on this canvas, under the content, never in the way of taps */
+        .masthead { text-align: center; margin: 16px 0 14px; }
+        .masthead img { width: 200px; max-width: 60%; height: auto; border: 2px solid var(--gold); box-shadow: 4px 4px 0 rgba(0,0,0,.45); display: block; margin: 0 auto 12px; }
+        .masthead h1 { font-size: 26px; margin: 0; letter-spacing: -0.5px; color: var(--hi); }
+        .masthead h2 { font-size: 14px; font-weight: normal; color: var(--muted); margin: 3px 0 0; }
+        .listen { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--gold); background: var(--card); box-shadow: 4px 4px 0 rgba(0,0,0,.45); }
+        .listen a { text-align: center; font-weight: bold; font-size: 16px; color: var(--hi); text-decoration: none; padding: 17px 4px; border-left: 1px solid var(--gold); border-top: 1px solid var(--gold); }
+        .listen a:nth-child(odd) { border-left: none; }
+        .listen a:nth-child(-n+2) { border-top: none; }
+        .listen a:hover, .listen a:focus-visible { background: var(--link); color: #14110d; }
+        .jump { text-align: center; font-size: 13px; margin: 12px 0 0; }
+        .panel { border: 2px solid var(--greenline); background: var(--greenbg); padding: 14px; margin: 18px 0 0; text-align: center; }
+        .panel-title { font-weight: bold; font-size: 14px; margin: 0 0 6px; color: var(--green); }
+        .panel-subtitle { font-size: 12px; color: var(--muted); font-style: italic; margin: 0 0 10px; }
+        .panel form { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+        .panel input[type=email] { padding: 7px 8px; font-size: 14px; width: 210px; max-width: 60vw; border: 1px solid #6a5d46; background: #0f0d0a; color: var(--hi); }
+        .panel input[type=submit] { padding: 7px 14px; font-size: 13px; cursor: pointer; }
+        .player { background: var(--card); border: 2px solid var(--gold); box-shadow: 4px 4px 0 rgba(0,0,0,.45); padding: 12px; }
+        .player-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .play { background: #2c3a24; color: var(--hi); border: 1px outset #55674a; padding: 6px 14px; font: inherit; font-size: 13px; font-weight: bold; cursor: pointer; }
+        .play:active { border-style: inset; } .play:hover { background: var(--link); color: #14110d; }
+        .player audio { width: 100%; margin-top: 10px; }
+        #nowPlaying { margin-top: 8px; font-size: 13px; }
+        #nowPlaying .line { border-left: 2px solid var(--link); padding-left: 10px; font-style: italic; color: var(--hi); margin-top: 4px; font-size: 15px; }
+        .press { border: 1px solid var(--gold); background: #2a2418; padding: 12px 14px; margin: 18px 0 0; }
+        .press q { color: var(--amber); font-style: italic; font-size: 16px; quotes: "\201C" "\201D"; }
+        .press .src { font-size: 12px; color: var(--muted); margin-top: 4px; }
+        .lyrics { background: var(--card); border: 1px solid var(--rule); padding: 12px 14px; font-size: 14px; }
+        .lyrics p { margin: 0 0 12px; } .lyrics p:last-child { margin: 0; }
+        .lyrics .chorus { border-left: 2px solid var(--link); padding-left: 10px; font-style: italic; color: var(--amber); }
+        .footer { font-size: 12px; color: var(--muted); text-align: center; margin-top: 24px; }
+        .crawl { overflow: hidden; white-space: nowrap; margin: 10px 0 0; font-size: 13px; font-style: italic; color: var(--muted); }
+        .crawl span { display: inline-block; padding-left: 100%; animation: crawl 24s linear infinite; }
+        @keyframes crawl { to { transform: translateX(-100%); } }
         #needles { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
-        #needleNote { display: none; }
-        @media (prefers-reduced-motion: reduce) { .bulb { animation: none; } #needles { display: none; } }
+        @media (prefers-reduced-motion: reduce) { .bulb { animation: none; } #needles { display: none; } .crawl span { animation: none; padding-left: 0; } .crawl { white-space: normal; } }
     </style>
+    <link rel="icon" href="favicon.png" type="image/png">
 </head>
-<body bgcolor="#14110d" text="#d8cfbd" link="#e0b860" vlink="#c79a7a" alink="#ffffff">
+<body>
 
 <canvas id="needles" aria-hidden="true"></canvas>
 
-<center>
+<p class="crumb"><a href="https://iamdavehawkins.com">dave hawkins</a> / dirty dishes</p>
 
-<table width="100%" cellpadding="10" cellspacing="0" border="0">
-<tr><td bgcolor="#1d1913">
-
-<!-- HEADER -->
-<center>
-<font size="1"><span class="bulb" style="color:#d9534f">&#9679;</span> <span class="bulb" style="color:#5b7fd6">&#9679;</span> <span class="bulb" style="color:#e0b860">&#9679;</span> <span class="bulb" style="color:#9a6bd1">&#9679;</span> <span class="bulb" style="color:#5fae6a">&#9679;</span></font>
-<br>
-<table cellpadding="5" cellspacing="0" border="1" bordercolor="#3d4a30">
-<tr><td bgcolor="#202a1b" align="center">
-<font size="1" color="#8f9a7d">a song for</font>
-<font size="2" color="#c9d4a8"><b>DECEMBER</b></font>
-</td></tr>
-</table>
-</center>
-
-<hr size="1" color="#3a3226" noshade>
-
-<!-- TITLE -->
-<center>
-<img src="Dirty Dishes - Album Cover.jpg" alt="Dirty Dishes cover art: a Christmas tree lit up in a dark living room" width="160" border="1">
-<br><br>
-<h1 style="margin:0;font-size:inherit;font-weight:normal"><font size="5" color="#f0e6cf"><b>DIRTY DISHES</b></font></h1>
-<br>
-<font size="2" color="#9a8f78">Dave Hawkins &bull; Denver, CO</font>
-<br><br>
-<marquee behavior="scroll" direction="left" scrollamount="1" width="100%">
-<font size="1" color="#7d735f"><i>&#127876; what if we left the tree up until march &bull; it looks so goddamn pretty in the dark &#127876;</i></font>
-</marquee>
-</center>
-
-<hr size="2" width="60%" color="#3a3226" noshade>
-
-<!-- PLAYER -->
-<fieldset>
-<legend><font size="2" color="#c9d4a8"><b>&#9658; LISTEN + DOWNLOAD</b></font></legend>
-<br>
-<center>
-<table cellpadding="5" cellspacing="2" border="0">
-<tr>
-<td bgcolor="#2c3a24">
-<button onclick="toggleAudio()" id="playBtn"><font size="3" color="#14110d"><b>&#9658; PLAY</b></font></button>
-</td>
-<td bgcolor="#3a2f20">
-<a href="Dirty Dishes - Master.wav" download><font size="2" color="#e0b860"><b>&#11015; DOWNLOAD WAV</b></font></a>
-</td>
-</tr>
-</table>
-<br>
-<audio data-song="Dirty Dishes" id="audio" controls preload="metadata">
-    <source src="Dirty Dishes - Master.mp3" type="audio/mpeg">
-    Your browser does not support the audio element.
-</audio>
-</center>
-<br>
-</fieldset>
-
-<!-- NOW PLAYING -->
-<div id="nowPlaying" hidden>
-<br>
-<table width="100%" cellpadding="8" cellspacing="0" border="1" bordercolor="#3d4a30" bgcolor="#202a1b">
-<tr><td>
-<font size="2" color="#c9d4a8">
-<b>&#9835; NOW PLAYING:</b> Dirty Dishes
-&nbsp;|&nbsp;
-<tt><span id="currentTime">0:00</span> / <span id="totalTime">3:05</span></tt>
-</font>
-<br><br>
-<blockquote>
-<font size="3" color="#f0e6cf"><i><span id="lyricsDisplay">[ lyrics coming... ]</span></i></font>
-</blockquote>
-</td></tr>
-</table>
+<div class="masthead">
+    <div class="bulbs" aria-hidden="true"><span class="bulb" style="color:#d9534f">&#9679;</span> <span class="bulb" style="color:#5b7fd6">&#9679;</span> <span class="bulb" style="color:#e0b860">&#9679;</span> <span class="bulb" style="color:#9a6bd1">&#9679;</span> <span class="bulb" style="color:#5fae6a">&#9679;</span></div>
+    <img src="Dirty Dishes - Album Cover.jpg" alt="Dirty Dishes cover art: a Christmas tree lit up in a dark living room">
+    <h1>dirty dishes</h1>
+    <h2>dave hawkins &middot; denver, co</h2>
+    <p class="crawl" aria-hidden="true"><span>&#9834; what if we left the tree up until march &middot; it looks so goddamn pretty in the dark &#9834;</span></p>
 </div>
 
-<br>
+<div class="listen" aria-label="Listen to Dirty Dishes">
+    <a href="https://open.spotify.com/track/6n3xSCF0eaEX21OtLfsV6d?context=spotify:playlist:57yZolIWjYnx2j8qVNhbcm&amp;si=87bfab11c11e4c22" target="_blank" rel="noopener" data-song="Dirty Dishes">spotify</a>
+    <a href="https://music.apple.com/us/album/dirty-dishes/6849905328?i=6849905329" target="_blank" rel="noopener" data-song="Dirty Dishes">apple music</a>
+    <a href="https://music.youtube.com/watch?v=3vCe-jlLy7A" target="_blank" rel="noopener" data-song="Dirty Dishes">youtube music</a>
+    <a href="https://iamdavehawkins.bandcamp.com/track/dirty-dishes" target="_blank" rel="noopener" data-song="Dirty Dishes">bandcamp</a>
+</div>
+<p class="jump"><a href="#player">play it here</a> &middot; <a href="#lyrics">lyrics</a> &middot; <a href="#player">free download</a></p>
 
-<!-- PRESS -->
-<table width="100%" cellpadding="12" cellspacing="0" border="1" bordercolor="#5a4a30" bgcolor="#2a2418">
-<tr><td>
-<font size="3" color="#f0dca8"><i>&ldquo;One of the most talented independent producers I&rsquo;ve heard.&rdquo;</i></font>
-<br>
-<font size="1" color="#9a8f78">&nbsp;&nbsp;<a href="https://fmofmusicentertainment.com/2026/12/20/dave-hawkins-dirty-dishes-is-a-melancholic-holiday-ep-perfect-for-2026/" target="_blank" rel="noopener">FM of Music &amp; Entertainment</a></font>
-</td></tr>
-</table>
+<div class="panel">
+    <p class="panel-title">join the mailing list</p>
+    <p class="panel-subtitle">get notified of new releases + connect off social media</p>
+    <form action="https://buttondown.com/api/emails/embed-subscribe/iamdavehawkins" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/iamdavehawkins', 'popupwindow')">
+        <input type="email" name="email" aria-label="Email" placeholder="your@email.com" required>
+        <input type="submit" value="subscribe">
+        <input type="hidden" value="1" name="embed">
+    </form>
+</div>
 
-<br>
+<h3 id="player">play it here + free download</h3>
+<div class="player">
+    <div class="player-row">
+        <button class="play" id="playBtn" onclick="toggleAudio()">&#9658; play</button>
+        <a href="Dirty Dishes - Master.wav" download>download wav (free)</a>
+    </div>
+    <audio id="audio" data-song="Dirty Dishes" controls preload="metadata">
+        <source src="Dirty Dishes - Master.mp3" type="audio/mpeg">
+    </audio>
+    <div id="nowPlaying" hidden>
+        <span class="small"><span id="currentTime">0:00</span> / <span id="totalTime">3:05</span></span>
+        <div class="line"><span id="lyricsDisplay">[ lyrics coming... ]</span></div>
+    </div>
+</div>
 
-<!-- SUPPORT -->
-<table width="100%" cellpadding="8" cellspacing="0" border="1" bordercolor="#3d4a30" bgcolor="#22301d">
-<tr><td>
-<font size="2" color="#a8c48f"><b>&#9733; SUPPORT DIRECTLY</b></font>
-<hr size="1" color="#3d4a30">
-<font size="3"><a href="https://iamdavehawkins.bandcamp.com/track/dirty-dishes" target="_blank" rel="noopener" data-umami-event="listen-out" data-umami-event-song="Dirty Dishes" data-umami-event-platform="bandcamp">&#9834; Bandcamp</a></font>
-<font size="1" color="#9a8f78"> (pay what you want)</font>
-</td></tr>
-</table>
+<div class="press">
+    <q>One of the most talented independent producers I&rsquo;ve heard.</q>
+    <div class="src"><a href="https://fmofmusicentertainment.com/2026/12/20/dave-hawkins-dirty-dishes-is-a-melancholic-holiday-ep-perfect-for-2026/" target="_blank" rel="noopener">FM of Music &amp; Entertainment</a></div>
+</div>
 
-<br>
-
-<table width="100%" cellpadding="8" cellspacing="0" border="1" bordercolor="#3a3226" bgcolor="#1f1a14">
-<tr><td>
-<font size="2" color="#9a8f78"><b>&#128176; STREAM FROM A BILLIONAIRE</b></font>
-<hr size="1" color="#3a3226">
-<font size="2" color="#9a8f78">
-&#8226; <a href="https://open.spotify.com/track/6n3xSCF0eaEX21OtLfsV6d?context=spotify:playlist:57yZolIWjYnx2j8qVNhbcm&amp;si=87bfab11c11e4c22" target="_blank" rel="noopener" data-umami-event="listen-out" data-umami-event-song="Dirty Dishes" data-umami-event-platform="spotify">Spotify</a><br>
-&#8226; <a href="https://music.apple.com/us/album/dirty-dishes/6849905328?i=6849905329" target="_blank" rel="noopener" data-umami-event="listen-out" data-umami-event-song="Dirty Dishes" data-umami-event-platform="apple music">Apple Music</a><br>
-&#8226; <a href="https://music.youtube.com/watch?v=3vCe-jlLy7A" target="_blank" rel="noopener" data-umami-event="listen-out" data-umami-event-song="Dirty Dishes" data-umami-event-platform="youtube music">YouTube Music</a>
-</font>
-</td></tr>
-</table>
-
-<br>
-
-<!-- LYRICS -->
-<fieldset>
-<legend><font size="2" color="#c9d4a8"><b>&#128214; LYRICS</b></font></legend>
-<blockquote>
-
-<table width="100%" cellpadding="8" cellspacing="0" border="0">
-<tr><td bgcolor="#221d16">
-<font size="2" color="#cfc5b0">
-What if we didn't buy a Christmas tree this year<br>
+<h3 id="lyrics">lyrics</h3>
+<div class="lyrics">
+<p>What if we didn't buy a Christmas tree this year<br>
 And didn't light our house or buy the presents<br>
 And if we just decided that everything that's happened since<br>
-Was for a different reason
-</font>
-</td></tr>
-</table>
-
-<br>
-
-<table width="100%" cellpadding="12" cellspacing="0" border="1" bordercolor="#5a4a30" bgcolor="#2a2418">
-<tr><td align="center">
-<font size="3" color="#f0dca8"><i>
-And there's always dirty dishes by the sink<br>
+Was for a different reason</p>
+<p class="chorus">And there's always dirty dishes by the sink<br>
 When I walk by I feel like I'm on the brink<br>
 Of falling off the edge like the dinner someone left behind<br>
-Soaking wet and broken pieces
-</i></font>
-</td></tr>
-</table>
-
-<br>
-
-<table width="100%" cellpadding="8" cellspacing="0" border="0">
-<tr><td bgcolor="#221d16">
-<font size="2" color="#cfc5b0">
-What if it never ever snows on us again<br>
+Soaking wet and broken pieces</p>
+<p>What if it never ever snows on us again<br>
 And memory's where the snowmen make their last stand<br>
 And everything stays brown and barren hotter than we both remember<br>
-It's not all my fault, is it
-</font>
-</td></tr>
-</table>
-
-<br>
-
-<table width="100%" cellpadding="12" cellspacing="0" border="1" bordercolor="#5a4a30" bgcolor="#2a2418">
-<tr><td align="center">
-<font size="3" color="#f0dca8"><i>
-And there's always dirty dishes by the sink<br>
+It's not all my fault, is it</p>
+<p class="chorus">And there's always dirty dishes by the sink<br>
 And I walk by and feel like I'm on the brink<br>
 Of falling off the edge like the dinner someone left behind<br>
-Soaking wet and broken pieces
-</i></font>
-</td></tr>
-</table>
-
-<br>
-
-<table width="100%" cellpadding="8" cellspacing="0" border="0">
-<tr><td bgcolor="#221d16">
-<font size="2" color="#cfc5b0">
-What if we left the tree up until March<br>
+Soaking wet and broken pieces</p>
+<p>What if we left the tree up until March<br>
 It looks so goddamn pretty in the dark<br>
 And if they ever asked us when we're gonna take it down babe<br>
 We'll keep it up year round babe<br>
-We'll watch the last needle hit the ground
-</font>
-</td></tr>
-</table>
-
-<br>
-
-<table width="100%" cellpadding="12" cellspacing="0" border="1" bordercolor="#5a4a30" bgcolor="#2a2418">
-<tr><td align="center">
-<font size="3" color="#f0dca8"><i>
-And there's always dirty dishes by the sink<br>
+We'll watch the last needle hit the ground</p>
+<p class="chorus">And there's always dirty dishes by the sink<br>
 And I walk by and feel like I'm on the brink<br>
 Of falling off the edge like the dinner someone left<br>
 Soaking wet and broken pieces<br>
 Every time I see it<br>
-Soaking wet and broken pieces
-</i></font>
-</td></tr>
-</table>
+Soaking wet and broken pieces</p>
+</div>
 
-</blockquote>
-</fieldset>
+<p class="footer">more december songs: <a href="https://howmanymoredecembers.iamdavehawkins.com/">How Many More Decembers</a> &middot; <a href="https://itsalongdrivetochristmas.iamdavehawkins.com/">It's a Long Drive to Christmas</a><br><br><a href="https://iamdavehawkins.com">&larr; back to all music</a> &middot; &copy; 2026 Dave Hawkins</p>
 
-<br>
+<script>window.STREAM_TRACK_LISTEN_OUT=false;</script>
+<script>
+/* stream tracking v1 (Umami). Copied into each site, not imported.
+   Events, all with {song, page}:
+     play        pressed play on an in-page player
+     stream      30s actually listened in one play-through (Spotify's bar)
+     download    tapped a WAV/MP3 download
+     listen-out  tapped out to bandcamp / a streaming service (+ platform)
+   Song name comes from data-song on the <audio> (players that swap tracks set
+   audio.dataset.song when they load one), else from the file name. */
+(function(){
+  if (window.__ddStreamTracking) return; window.__ddStreamTracking = 1;
+  var PAGE = location.hostname.replace(/^www\./,'').replace(/\.?iamdavehawkins\.com$/,'') || 'home';
+  var OUT = window.STREAM_TRACK_LISTEN_OUT !== false;
+  function t(name, data){ try{ if (window.umami) umami.track(name, data); }catch(e){} }
+  function clean(u){
+    var f = decodeURIComponent(String(u||'').split('?')[0].split('/').pop() || '');
+    return f.replace(/\.(wav|mp3|m4a|flac)$/i,'').replace(/^\d+\s+/,'')
+            .replace(/\s*-\s*(dave hawkins|master|remaster|master\d*)\b.*$/i,'').replace(/(Re)?Master\d*$/,'').trim();
+  }
+  function songOf(el){ return (el.dataset && el.dataset.song) || clean(el.currentSrc || el.src); }
+  function hook(el){
+    if (el.__dd || el.tagName !== 'AUDIO') return; el.__dd = 1;
+    var heard = 0, last = null, sent = false, src = null;
+    function reset(){ heard = 0; last = null; sent = false; src = el.currentSrc || el.src; }
+    el.addEventListener('play', function(){
+      if ((el.currentSrc || el.src) !== src || el.ended) reset();
+      if (heard === 0) t('play', {song: songOf(el), page: PAGE});
+      last = el.currentTime;
+    });
+    el.addEventListener('timeupdate', function(){
+      if ((el.currentSrc || el.src) !== src) reset();
+      var now = el.currentTime;
+      if (last !== null && !el.paused) { var d = now - last; if (d > 0 && d < 1.5) heard += d; }
+      last = now;
+      if (!sent && heard >= 30) { sent = true; t('stream', {song: songOf(el), page: PAGE}); }
+    });
+    el.addEventListener('seeking', function(){ last = null; });
+    el.addEventListener('ended', function(){ last = null; src = null; });
+  }
+  var play = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function(){ hook(this); return play.apply(this, arguments); };
+  function scan(){ var a = document.getElementsByTagName('audio'); for (var i = 0; i < a.length; i++) hook(a[i]); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scan); else scan();
+  document.addEventListener('play', function(e){ hook(e.target); }, true);
 
-<!-- NEWSLETTER -->
-<table width="100%" cellpadding="10" cellspacing="0" border="2" bordercolor="#3d4a30" bgcolor="#202a1b">
-<tr><td>
-<font size="2" color="#c9d4a8"><b>&#9993; EMAIL LIST</b></font>
-<hr size="1" color="#3d4a30">
-<form action="https://buttondown.com/api/emails/embed-subscribe/iamdavehawkins" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/iamdavehawkins', 'popupwindow')">
-    <label for="email"><font size="2" color="#9a8f78">Email:</font></label>
-    <input type="email" name="email" id="email" placeholder="your@email.com" size="25" required>
-    <input type="submit" value="&#10003; Subscribe">
-    <input type="hidden" value="1" name="embed">
-</form>
-<font size="1" color="#7d735f"><i>new songs, shows, and occasional field notes</i></font>
-</td></tr>
-</table>
-
-<hr size="2" color="#3a3226" noshade>
-
-<!-- FOOTER -->
-<center>
-<font size="1"><span class="bulb" style="color:#d9534f">&#9679;</span>&nbsp;&nbsp;.&nbsp;&nbsp;<span class="bulb" style="color:#5b7fd6">&#9679;</span>&nbsp;&nbsp;&nbsp;.&nbsp;&nbsp;&nbsp;&nbsp;<span class="bulb" style="color:#e0b860">&#9679;</span>&nbsp;&nbsp;.&nbsp;&nbsp;<span class="bulb" style="color:#9a6bd1">&#9679;</span></font>
-<br><br>
-<font size="1" color="#9a8f78">more december songs: <a href="https://howmanymoredecembers.iamdavehawkins.com/">How Many More Decembers</a> &bull; <a href="https://itsalongdrivetochristmas.iamdavehawkins.com/">It's a Long Drive to Christmas</a></font>
-<br><br>
-<font size="1"><a href="https://iamdavehawkins.com">&larr; back to all music</a></font>
-<br><br>
-<font size="1" color="#7d735f">&copy; 2026 Dave Hawkins</font>
-</center>
-
-<br>
-
-<marquee behavior="alternate" scrollamount="1" width="100%">
-<font size="1" color="#5a5040">&#127876; &#127876; &#127876; dirty dishes &#127876; &#127876; &#127876;</font>
-</marquee>
-
-<br><br><br>
-
-</td></tr>
-</table>
-
-</center>
-
+  var DSP = [['open.spotify.com','spotify'],['music.apple.com','apple music'],['music.youtube.com','youtube music'],
+             ['tidal.com','tidal'],['music.amazon.com','amazon music'],['bandcamp.com','bandcamp']];
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.href, song = a.getAttribute('data-song');
+    if (a.hasAttribute('download') || /\.(wav|mp3)(\?|$)/i.test(h)) {
+      var m = (a.getAttribute('aria-label') || '').match(/^download\s+(.+?)(\s+(mp3|wav))?$/i);
+      var au = document.querySelector('audio[data-song]');
+      song = song || (m && m[1]) || (au && au.dataset.song) || window.STREAM_TRACK_SONG || clean(h);
+      t('download', {song: song, page: PAGE, format: (h.match(/\.(wav|mp3)/i) || ['',''])[1].toLowerCase()});
+      return;
+    }
+    if (!OUT) return;
+    for (var i = 0; i < DSP.length; i++) if (h.indexOf(DSP[i][0]) > -1) {
+      var au2 = document.querySelector('audio[data-song]');
+      t('listen-out', {platform: DSP[i][1], song: song || (au2 && au2.dataset.song) || window.STREAM_TRACK_SONG || 'catalog', page: PAGE});
+      return;
+    }
+  });
+})();
+</script>
 <script>
 const audio = document.getElementById('audio');
 const nowPlaying = document.getElementById('nowPlaying');
@@ -499,73 +450,23 @@ audio.addEventListener('ended', () => {
     addEventListener('resize', () => { pile = pile.filter(p => p.x < innerWidth); go(); });
 })();
 </script>
-
-<script>window.STREAM_TRACK_LISTEN_OUT=false;</script>
 <script>
-/* stream tracking v1 (Umami). Copied into each site, not imported.
-   Events, all with {song, page}:
-     play        pressed play on an in-page player
-     stream      30s actually listened in one play-through (Spotify's bar)
-     download    tapped a WAV/MP3 download
-     listen-out  tapped out to bandcamp / a streaming service (+ platform)
-   Song name comes from data-song on the <audio> (players that swap tracks set
-   audio.dataset.song when they load one), else from the file name. */
+// Listen-out tracking: streaming taps feed the ads pixel (ViewContent), Bandcamp is logged separately.
 (function(){
-  if (window.__ddStreamTracking) return; window.__ddStreamTracking = 1;
-  var PAGE = location.hostname.replace(/^www\./,'').replace(/\.?iamdavehawkins\.com$/,'') || 'home';
-  var OUT = window.STREAM_TRACK_LISTEN_OUT !== false;
-  function t(name, data){ try{ if (window.umami) umami.track(name, data); }catch(e){} }
-  function clean(u){
-    var f = decodeURIComponent(String(u||'').split('?')[0].split('/').pop() || '');
-    return f.replace(/\.(wav|mp3|m4a|flac)$/i,'').replace(/^\d+\s+/,'')
-            .replace(/\s*-\s*(dave hawkins|master|remaster|master\d*)\b.*$/i,'').replace(/(Re)?Master\d*$/,'').trim();
-  }
-  function songOf(el){ return (el.dataset && el.dataset.song) || clean(el.currentSrc || el.src); }
-  function hook(el){
-    if (el.__dd || el.tagName !== 'AUDIO') return; el.__dd = 1;
-    var heard = 0, last = null, sent = false, src = null;
-    function reset(){ heard = 0; last = null; sent = false; src = el.currentSrc || el.src; }
-    el.addEventListener('play', function(){
-      if ((el.currentSrc || el.src) !== src || el.ended) reset();
-      if (heard === 0) t('play', {song: songOf(el), page: PAGE});
-      last = el.currentTime;
-    });
-    el.addEventListener('timeupdate', function(){
-      if ((el.currentSrc || el.src) !== src) reset();
-      var now = el.currentTime;
-      if (last !== null && !el.paused) { var d = now - last; if (d > 0 && d < 1.5) heard += d; }
-      last = now;
-      if (!sent && heard >= 30) { sent = true; t('stream', {song: songOf(el), page: PAGE}); }
-    });
-    el.addEventListener('seeking', function(){ last = null; });
-    el.addEventListener('ended', function(){ last = null; src = null; });
-  }
-  var play = HTMLMediaElement.prototype.play;
-  HTMLMediaElement.prototype.play = function(){ hook(this); return play.apply(this, arguments); };
-  function scan(){ var a = document.getElementsByTagName('audio'); for (var i = 0; i < a.length; i++) hook(a[i]); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scan); else scan();
-  document.addEventListener('play', function(e){ hook(e.target); }, true);
-
-  var DSP = [['open.spotify.com','spotify'],['music.apple.com','apple music'],['music.youtube.com','youtube music'],
-             ['tidal.com','tidal'],['music.amazon.com','amazon music'],['bandcamp.com','bandcamp']];
-  document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
-    var h = a.href, song = a.getAttribute('data-song');
-    if (a.hasAttribute('download') || /\.(wav|mp3)(\?|$)/i.test(h)) {
-      var m = (a.getAttribute('aria-label') || '').match(/^download\s+(.+?)(\s+(mp3|wav))?$/i);
-      var au = document.querySelector('audio[data-song]');
-      song = song || (m && m[1]) || (au && au.dataset.song) || window.STREAM_TRACK_SONG || clean(h);
-      t('download', {song: song, page: PAGE, format: (h.match(/\.(wav|mp3)/i) || ['',''])[1].toLowerCase()});
-      return;
-    }
-    if (!OUT) return;
-    for (var i = 0; i < DSP.length; i++) if (h.indexOf(DSP[i][0]) > -1) {
-      var au2 = document.querySelector('audio[data-song]');
-      t('listen-out', {platform: DSP[i][1], song: song || (au2 && au2.dataset.song) || window.STREAM_TRACK_SONG || 'catalog', page: PAGE});
-      return;
-    }
+  var DSP=[['open.spotify.com','spotify'],['music.apple.com','apple music'],['music.youtube.com','youtube music'],['tidal.com','tidal'],['music.amazon.com','amazon music']];
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
+    var h=a.href, song=a.getAttribute('data-song')||'Dirty Dishes', where=null;
+    for(var i=0;i<DSP.length;i++){ if(h.indexOf(DSP[i][0])>-1){ where=DSP[i][1]; break; } }
+    try{
+      if(where){ if(window.fbq) fbq('track','ViewContent',{content_name:song,content_category:'stream',platform:where});
+                 if(window.umami) umami.track('listen-out',{platform:where,song:song,page:'dirtydishes'}); }
+      else if(h.indexOf('bandcamp.com')>-1){ if(window.fbq) fbq('trackCustom','BandcampClick',{content_name:song});
+                 if(window.umami) umami.track('listen-out',{platform:'bandcamp',song:song,page:'dirtydishes'}); }
+    }catch(err){}
   });
 })();
 </script>
+
 </body>
 </html>
